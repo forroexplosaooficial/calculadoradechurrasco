@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Churrasco & Política de Privacidade</title>
+    <style>
+        :root {
+            --primary: #d9534f;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-tabs {
+            display: flex;
+            border-bottom: 2px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+            line-height: 1.6;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button.action-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button.action-btn:hover {
+            opacity: 0.9;
+        }
+
+        .results {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff3f3;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+        }
+
+        .results ul {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+        }
+
+        .privacy-section {
+            margin-bottom: 14px;
+        }
+
+        .privacy-section p {
+            margin: 4px 0 0 0;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('app', event)">Calculadora</button>
+        <button class="tab-btn" onclick="switchTab('privacy', event)">Política de Privacidade</button>
+    </div>
+
+    <div id="app" class="tab-content active">
+        <h2>Calculadora de Churrasco 🍖</h2>
+        <p>Informe a quantidade de convidados para calcular os suprimentos necessários.</p>
+        
+        <div class="input-group">
+            <label for="homens">Homens:</label>
+            <input type="number" id="homens" min="0" value="0">
+        </div>
+        
+        <div class="input-group">
+            <label for="mulheres">Mulheres:</label>
+            <input type="number" id="mulheres" min="0" value="0">
+        </div>
+
+        <div class="input-group">
+            <label for="criancas">Crianças:</label>
+            <input type="number" id="criancas" min="0" value="0">
+        </div>
+
+        <button class="action-btn" onclick="calcularChurrasco()">Calcular Lista</button>
+
+        <div id="resultado" class="results" style="display: none;">
+            <h3>Lista Recomendada:</h3>
+            <ul id="lista-resultado"></ul>
+        </div>
+    </div>
+
+    <div id="privacy" class="tab-content">
+        <h2>Política de Privacidade</h2>
+        <p>A sua privacidade e a proteção dos seus dados são prioridades para nós. Esta Política de Privacidade descreve de forma transparente como a <strong>Calculadora de Churrasco</strong> lida com as suas informações, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018).</p>
+        
+        <div class="privacy-section">
+            <strong>1. Coleta e Tratamento de Dados</strong>
+            <p>Este aplicativo funciona de forma 100% local (<em>client-side</em>) no seu navegador. Nenhum dado pessoal, endereço IP ou informação inserida nos campos da calculadora (como número de convidados) é coletado, armazenado em servidores externos ou transmitido pela internet.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>2. Cookies e Armazenamento Local</strong>
+            <p>Não utilizamos cookies de rastreamento, pixels, analytics ou tecnologias de armazenamento local (como <em>localStorage</em> ou <em>sessionStorage</em>) para monitorar sua navegação ou guardar preferências.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>3. Compartilhamento com Terceiros</strong>
+            <p>Como não há coleta de dados, nenhuma informação é vendida, alugada ou compartilhada com terceiros, parceiros comerciais ou serviços externos. Este aplicativo também não carrega APIs ou scripts de terceiros para fins de rastreamento.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>4. Segurança das Informações</strong>
+            <p>Todos os cálculos são executados diretamente na memória do seu dispositivo e descartados automaticamente ao fechar ou recarregar a página, garantindo total sigilo sobre o uso da ferramenta.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>5. Direitos do Titular (LGPD)</strong>
+            <p>Nos termos da LGPD, você tem direito à confirmação de tratamento, acesso, correção e exclusão de dados pessoais. Como este aplicativo não realiza coleta nem armazenamento de dados pessoais, não há registros vinculados a você em nossos sistemas.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>6. Alterações nesta Política</strong>
+            <p>Esta Política de Privacidade pode ser atualizada periodicamente para refletir eventuais mudanças nas funcionalidades do aplicativo ou na legislação vigente. Recomendamos a revisão ocasional desta página.</p>
+        </div>
+
+        <div class="privacy-section">
+            <strong>7. Contato</strong>
+            <p>Em caso de dúvidas sobre esta Política de Privacidade, entre em contato pelo e-mail: <a href="mailto:forroexplosaooficial@gmail.com">forroexplosaooficial@gmail.com</a>.</p>
+        </div>
+
+        <p><em>Última atualização: 25 de dezembro de 2026.</em></p>
+    </div>
+
+    <footer>
+        &copy; 2026 Aplicativo Utilitário. Todos os direitos reservados.
+    </footer>
+</div>
+
+<script>
+    function switchTab(tabId, event) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function calcularChurrasco() {
+        const homens = parseInt(document.getElementById('homens').value) || 0;
+        const mulheres = parseInt(document.getElementById('mulheres').value) || 0;
+        const criancas = parseInt(document.getElementById('criancas').value) || 0;
+
+        // Cálculos base em gramas/litros
+        const carneGramos = (homens * 500) + (mulheres * 400) + (criancas * 200);
+        const cervejaL = (homens * 2) + (mulheres * 1.5);
+        const refriL = (homens * 0.5) + (mulheres * 0.7) + (criancas * 1);
+        const pardeAlho = homens + mulheres + criancas;
+
+        const listaHtml = `
+            <li><strong>Carne total:</strong> ${(carneGramos / 1000).toFixed(2)} kg</li>
+            <li><strong>Cerveja:</strong> ${cervejaL.toFixed(1)} Litros</li>
+            <li><strong>Refrigerante/Água:</strong> ${refriL.toFixed(1)} Litros</li>
+            <li><strong>Pão de Alho:</strong> ${pardeAlho} unidades</li>
+            <li><strong>Carvão:</strong> ${Math.ceil(carneGramos / 5000) * 5} kg</li>
+        `;
+
+        document.getElementById('lista-resultado').innerHTML = listaHtml;
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
